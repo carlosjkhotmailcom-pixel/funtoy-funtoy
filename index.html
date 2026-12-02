@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CABINE FUNTOY</title>
+    <style>
+        :root {
+            --btn-primary: linear-gradient(45deg, #ff007f, #ff7b00);
+            --btn-cam-on: linear-gradient(45deg, #00b09b, #96c93d);
+            --btn-secondary: linear-gradient(45deg, #00c6ff, #0072ff);
+            --btn-warning: linear-gradient(45deg, #f7971e, #ffd200);
+            --btn-print: linear-gradient(45deg, #6a11cb, #2575fc);
+            --glass-bg: rgba(18, 10, 36, 0.66);
+            --glass-border: rgba(255, 255, 255, 0.35);
+            --text: #ffffff;
+            --name-primary-color: #ffd200;
+            --name-secondary-color: #ff007f;
+            --split-panel-pct: 40%;
+            --split-photo-pct: 60%;
+            --radius-lg: 28px;
+            --radius-md: 22px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: #16062e;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: var(--text);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+            transition: background-image 0.35s ease;
+        }
+
+        /* Cabeçalho Superior Arredondado */
+        header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            margin: 10px 14px 0 14px;
+            padding: 12px 18px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border: 2px solid var(--glass-border);
+            z-index: 10;
+            box-shadow: 0 6px 22px rgba(0, 0, 0, 0.35);
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .project-title {
+            font-size: clamp(20px, 3.4vw, 32px);
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #ffd200, #ff007f, #00f2fe, #96c93d, #ffd200);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.55));
+            animation: rainbowText 5s linear infinite;
+        }
+
+        @keyframes rainbowText {
+            to { background-position: 300% center; }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        select, button, label.btn-upload, input.name-input {
+            background: rgba(0, 0, 0, 0.45);
+            color: var(--text);
+            border: 1.5px solid var(--glass-border);
+            padding: 9px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 13.5px;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+        }
+
+        select, button, label.btn-upload {
+            cursor: pointer;
+        }
+
+        input[type="color"] {
+            width: 44px;
+            height: 36px;
+            padding: 2px;
+            border-radius: 12px;
+            border: 1.5px solid var(--glass-border);
+            background: rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+        }
+
+        .color-control-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid var(--glass-border);
+            border-radius: var(--radius-pill);
+            padding: 4px 8px 4px 12px;
+        }
+
+        .color-control-row select {
+            border: none;
+            background: transparent;
+            box-shadow: none;
+            padding: 6px 4px;
+            flex: 1;
+        }
+
+        .color-control-row select:hover {
+            transform: none;
+        }
+
+        input.name-input {
+            user-select: text;
+            width: 100%;
+            outline: none;
+        }
+
+        input.name-input::placeholder {
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 600;
+        }
+
+        input.name-input:focus {
+            border-color: var(--name-primary-color);
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        select option {
+            background: #1e0b36;
+            color: #fff;
+        }
+
+        select:hover, button:hover, label.btn-upload:hover {
+            transform: translateY(-2px);
+            border-color: #fff;
+        }
+
+        button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #btn-open-menu {
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            border: none;
+            font-size: 14px;
+        }
+
+        #btn-toggle-cam.cam-off {
+            background: var(--btn-cam-on);
+            border: none;
+        }
+
+        label.btn-upload {
+            background: var(--btn-secondary);
+            border: none;
+            text-align: center;
+        }
+
+        label.btn-custom-bg {
+            background: linear-gradient(45deg, #ff512f, #dd2476);
+            border: none;
+        }
+
+        #btn-fullscreen {
+            background: linear-gradient(45deg, #f7971e, #ff007f);
+            border: none;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        /* Painel do Menu Arredondado */
+        #menu-drawer {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 4, 24, 0.78);
+            backdrop-filter: blur(10px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 45;
+            padding: 16px;
+        }
+
+        .menu-card {
+            width: 100%;
+            max-width: 720px;
+            max-height: 88vh;
+            overflow-y: auto;
+            background: linear-gradient(145deg, rgba(36, 14, 74, 0.96), rgba(20, 9, 44, 0.98));
+            border: 2px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 12px;
+        }
+
+        .menu-header h2 {
+            font-size: 20px;
+            color: #ffd200;
+            letter-spacing: 1px;
+        }
+
+        #btn-close-menu {
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            border: none;
+            padding: 8px 16px;
+        }
+
+        .menu-section {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .menu-section-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: #00f5ff;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .menu-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .menu-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+        }
+
+        /* Área Principal Arredondada */
+        main {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+            margin: 10px 14px;
+            border-radius: var(--radius-lg);
+            background: rgba(9, 5, 20, 0.72);
+            backdrop-filter: blur(4px);
+            overflow: hidden;
+            border: 3px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+            transition: all 0.25s ease;
+        }
+
+        .camera-stage {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: all 0.25s ease;
+        }
+
+        /* Quando há logo/imagem do painel ativa (fora do modo câmera cheia) */
+        body.split-active:not(.camera-active) .camera-stage {
+            flex: 0 0 var(--split-photo-pct);
+            width: var(--split-photo-pct);
+        }
+
+        body.split-active:not(.camera-active).logo-left .camera-stage {
+            order: 2;
+        }
+
+        body.split-active:not(.camera-active).logo-left #logo-bg-split-panel {
+            order: 1;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scaleX(-1);
+            display: none;
+        }
+
+        #cam-standby {
+            text-align: center;
+            padding: 24px 30px;
+            border-radius: var(--radius-md);
+            background: rgba(0, 0, 0, 0.5);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            color: #ffffff;
+        }
+
+        #cam-standby p {
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Painel dedicado à Logo/Imagem na porcentagem escolhida (40%, 30% ou 20%) */
+        #logo-bg-split-panel {
+            display: none;
+            flex: 0 0 var(--split-panel-pct);
+            width: var(--split-panel-pct);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            background: rgba(15, 7, 36, 0.55);
+            border-left: 2px solid var(--name-secondary-color);
+            touch-action: none;
+        }
+
+        body.split-active:not(.camera-active).logo-left #logo-bg-split-panel {
+            border-left: none;
+            border-right: 2px solid var(--name-secondary-color);
+        }
+
+        body.split-active:not(.camera-active) #logo-bg-split-panel {
+            display: block;
+        }
+
+        #logo-bg-preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+
+        .split-names-overlay {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .name-slot-preview {
+            position: absolute;
+            left: 50%;
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: 0.6px;
+            text-align: center;
+            max-width: 92%;
+            padding: 6px 18px;
+            border-radius: var(--radius-pill);
+            background: rgba(16, 6, 38, 0.88);
+            border: 2.5px solid var(--name-secondary-color);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: none;
+            cursor: grab;
+            pointer-events: auto;
+            touch-action: none;
+            transform: translate(-50%, -50%);
+        }
+
+        .name-slot-preview:active {
+            cursor: grabbing;
+        }
+
+        .name-slot-preview span {
+            color: var(--name-primary-color);
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Contador Regressivo */
+        #countdown {
+            position: absolute;
+            font-size: 150px;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #ffffff, #ffd200);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 25px rgba(255, 0, 127, 0.95));
+            display: none;
+            z-index: 25;
+            animation: pulseCount 0.9s infinite;
+        }
+
+        @keyframes pulseCount {
+            0% { transform: scale(0.85); }
+            50% { transform: scale(1.12); }
+            100% { transform: scale(0.85); }
+        }
+
+        /* Flash */
+        #flash {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #fff;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 35;
+        }
+
+        .flash-active {
+            animation: flashAnim 0.45s ease-out;
+        }
+
+        @keyframes flashAnim {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        /* Rodapé Arredondado */
+        footer {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            margin: 0 14px 10px 14px;
+            padding: 10px 20px;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--glass-border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 54px;
+        }
+
+        .footer-brand {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #ffd200;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Botão disparador sem texto "FOTO" */
+        #btn-capture {
+            background: var(--btn-primary);
+            border: 5px solid #fff;
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.85);
+            display: none;
+            z-index: 22;
+        }
+
+        #btn-capture:active {
+            transform: scale(0.9);
+        }
+
+        /* Botão rápido de inverter câmera na tela ativa */
+        #btn-quick-switch-cam {
+            display: none;
+            position: fixed;
+            top: 22px;
+            right: 22px;
+            width: 54px;
+            height: 54px;
+            padding: 0;
+            border-radius: 50%;
+            background: rgba(18, 10, 36, 0.72);
+            backdrop-filter: blur(8px);
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            font-size: 22px;
+            z-index: 30;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+        }
+
+        /* ===== MODO CÂMERA ATIVA: TELA TODA PARA VISUALIZAÇÃO ===== */
+        body.camera-active header,
+        body.camera-active footer,
+        body.camera-active #logo-bg-split-panel {
+            display: none;
+        }
+
+        body.camera-active main {
+            position: fixed;
+            inset: 0;
+            margin: 0;
+            border-radius: 0;
+            border: none;
+            z-index: 20;
+        }
+
+        body.camera-active .camera-stage {
+            flex: 1 1 100%;
+            width: 100%;
+            height: 100%;
+        }
+
+        body.camera-active #btn-capture {
+            display: block;
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 30;
+        }
+
+        body.camera-active #btn-quick-switch-cam {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.camera-active #btn-capture:active {
+            transform: translateX(-50%) scale(0.9);
+        }
+
+        /* Modal de Resultado Arredondado */
+        #result-modal {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 7, 32, 0.94);
+            backdrop-filter: blur(12px);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 50;
+            padding: 20px;
+        }
+
+        #result-modal h2 {
+            margin-bottom: 12px;
+            font-size: 24px;
+            color: #ffd200;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        #result-modal img {
+            max-width: 92%;
+            max-height: 66vh;
+            border: 5px solid #fff;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 10px 35px rgba(255, 0, 127, 0.45);
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .modal-actions button {
+            padding: 13px 22px;
+            font-size: 15px;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #btn-home {
+            background: linear-gradient(45deg, #636e72, #2d3436);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        #btn-retake-now {
+            background: var(--btn-warning);
+            color: #1e1e1e;
+        }
+
+        #btn-print-selphy {
+            background: var(--btn-print);
+            color: #fff;
+        }
+
+        .btn-download {
+            background: var(--btn-cam-on);
+            color: #fff;
+        }
+
+        @media print {
+            @page {
+                size: 148mm 100mm landscape;
+                margin: 0;
+            }
+
+            body * {
+                visibility: hidden;
+            }
+
+            #print-only-image, #print-only-image * {
+                visibility: visible;
+            }
+
+            #print-only-image {
+                position: fixed;
+                inset: 0;
+                width: 100vw;
+                height: 100vh;
+                object-fit: contain;
+                background: #ffffff;
+                z-index: 9999;
+            }
+        }
+
+        #print-only-image {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand-left">
+            <button id="btn-open-menu">☰ Menu</button>
+            <h1 class="project-title">🎉 CABINE FUNTOY 🎉</h1>
+        </div>
+
+        <div class="header-actions">
+            <button id="btn-toggle-cam" class="cam-off">📷 Ligar Câmera</button>
+            <button id="btn-fullscreen">⛶ Tela Cheia</button>
+        </div>
+    </header>
+
+    <!-- Gaveta / Modal do Menu -->
+    <div id="menu-drawer">
+        <div class="menu-card">
+            <div class="menu-header">
+                <h2>⚙️ MENU CABINE FUNTOY</h2>
+                <button id="btn-close-menu">✖ Fechar</button>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">📸 Câmera, Orientação e Selo</div>
+                <div class="menu-grid-3">
+                    <select id="camera-facing-select" title="Escolher Câmera">
+                        <option value="user" selected>🤳 Câmera: Dianteira</option>
+                        <option value="environment">📷 Câmera: Traseira</option>
+                    </select>
+
+                    <select id="orientation-select" title="Orientação da Foto">
+                        <option value="horizontal" selected>↔️ Foto: Horizontal</option>
+                        <option value="vertical">↕️ Foto: Vertical</option>
+                    </select>
+
+                    <select id="stamp-toggle" title="Selo CABINE FUNTOY no final da foto">
+                        <option value="sim">✨ Selo CABINE FUNTOY: Sim</option>
+                        <option value="nao">🚫 Selo CABINE FUNTOY: Não</option>
+                    </select>
+                </div>
+
+                <div class="menu-grid-2">
+                    <select id="timer-select" title="Temporizador">
+                        <option value="3">⏱️ 3 Segundos</option>
+                        <option value="5">⏱️ 5 Segundos</option>
+                    </select>
+
+                    <select id="photo-count" title="Quantidade de Fotos">
+                        <option value="1">🖼️ 1 Foto</option>
+                        <option value="2">🎞️ 2 Fotos</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">🖼️ Painel (40%, 30% ou 20%) e Fundo</div>
+                <div class="menu-grid-2">
+                    <label class="btn-upload btn-custom-bg" for="logo-bg-input">🖼️ Carregar Logo do Painel</label>
+                    <input type="file" id="logo-bg-input" accept="image/*">
+
+                    <label class="btn-upload" for="custom-bg-input">🌄 Escolher Imagem da Galeria</label>
+                    <input type="file" id="custom-bg-input" accept="image/*">
+                </div>
+
+                <div class="menu-grid-3">
+                    <select id="panel-ratio-select" title="Tamanho do Painel">
+                        <option value="40" selected>📐 Painel: 40%</option>
+                        <option value="30">📐 Painel: 30%</option>
+                        <option value="20">📐 Painel: 20%</option>
+                    </select>
+
+                    <select id="theme-select" title="Modo de Fundo e Painel">
+                        <option value="split-same-gallery">🖼️ Painel + Fundo: Mesma Imagem da Galeria</option>
+                        <option value="logo-bg">🖼️ Painel Cheio: Logo / Imagem Selecionada</option>
+                        <option value="custom">🌄 Fundo Inteiro: Imagem da Galeria</option>
+                        <option value="homem-aranha">🕷️ Tema: Homem-Aranha</option>
+                        <option value="naruto">🍥 Tema: Naruto</option>
+                        <option value="pokemon">⚡ Tema: Pokémon</option>
+                        <option value="kpop">🎤 Tema: Guerreiras do K-Pop</option>
+                        <option value="aniversario">🎂 Tema: Aniversário</option>
+                        <option value="formatura">🎓 Tema: Formatura</option>
+                        <option value="dinossauros">🦖 Tema: Dinossauros na Floresta</option>
+                        <option value="super-mario">🍄 Tema: Super Mario</option>
+                        <option value="wolverine">🐺 Tema: Wolverine</option>
+                        <option value="luffy">🏴‍☠️ Tema: Luffy (One Piece)</option>
+                        <option value="goku">🐉 Tema: Goku (Dragon Ball)</option>
+                    </select>
+
+                    <select id="logo-side-select" title="Posição do Painel">
+                        <option value="right">➡️ Painel: Lado Direito</option>
+                        <option value="left">⬅️ Painel: Lado Esquerdo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">✍️ Nomes 1 e 2 (Cores Primária e Secundária)</div>
+                <div class="menu-grid-2">
+                    <input type="text" id="name-1" class="name-input" placeholder="✍️ Nomes Espaço 1..." maxlength="40">
+                    <input type="text" id="name-2" class="name-input" placeholder="✍️ Nomes Espaço 2..." maxlength="40">
+                </div>
+
+                <div class="menu-grid-2">
+                    <div class="color-control-row">
+                        <select id="primary-color-preset" title="Cor Primária dos Nomes">
+                            <option value="#ffd200" selected>🎨 Primária: Amarelo Ouro</option>
+                            <option value="#ffffff">🎨 Primária: Branco</option>
+                            <option value="#ff007f">🎨 Primária: Rosa Neon</option>
+                            <option value="#00f5ff">🎨 Primária: Ciano</option>
+                            <option value="#96c93d">🎨 Primária: Verde Lima</option>
+                            <option value="#ff7b00">🎨 Primária: Laranja</option>
+                        </select>
+                        <input type="color" id="primary-color-picker" value="#ffd200" title="Escolher Cor Primária">
+                    </div>
+
+                    <div class="color-control-row">
+                        <select id="secondary-color-preset" title="Cor Secundária dos Nomes">
+                            <option value="#ff007f" selected>🖌️ Secundária: Rosa Neon</option>
+                            <option value="#ffd200">🖌️ Secundária: Amarelo Ouro</option>
+                            <option value="#00f5ff">🖌️ Secundária: Ciano</option>
+                            <option value="#ffffff">🖌️ Secundária: Branco</option>
+                            <option value="#9b5de5">🖌️ Secundária: Roxo</option>
+                            <option value="#ff7b00">🖌️ Secundária: Laranja</option>
+                        </select>
+                        <input type="color" id="secondary-color-picker" value="#ff007f" title="Escolher Cor Secundária">
+                    </div>
+                </div>
+
+                <div class="menu-grid-2">
+                    <button type="button" id="btn-reset-names-pos">🎯 Centralizar Posição dos Nomes</button>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-section-title">🖨️ Impressão Canon SELPHY CP1500</div>
+                <p style="font-size: 13px; opacity: 0.9; line-height: 1.4;">
+                    Conecte o tablet na rede Wi-Fi ou Wi-Fi Direct da <strong>Canon SELPHY CP1500</strong> e use <strong>🖨️ Imprimir SELPHY</strong> na tela da foto pronta.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <main id="main-stage">
+        <div class="camera-stage">
+            <div id="cam-standby">
+                <div style="font-size: 56px;">📸</div>
+                <p>Toque em <strong>"Ligar Câmera"</strong> para começar na <strong>CABINE FUNTOY</strong>!</p>
+            </div>
+
+            <video id="video" autoplay playsinline muted></video>
+            <div id="countdown">3</div>
+        </div>
+
+        <!-- Painel dedicado à Logo/Imagem preenchendo a porcentagem escolhida -->
+        <aside id="logo-bg-split-panel">
+            <img id="logo-bg-preview-img" alt="Imagem do painel">
+            <div class="split-names-overlay" id="split-names-overlay">
+                <div id="preview-name-1" class="name-slot-preview" data-slot="1"><span></span></div>
+                <div id="preview-name-2" class="name-slot-preview" data-slot="2"><span></span></div>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <span class="footer-brand">✨ CABINE FUNTOY ✨</span>
+    </footer>
+
+    <!-- Botão rápido para alternar entre dianteira e traseira -->
+    <button id="btn-quick-switch-cam" title="Alternar Câmera Dianteira / Traseira">🔄</button>
+
+    <!-- Botão circular de disparo (sem texto FOTO) -->
+    <button id="btn-capture" aria-label="Disparar"></button>
+
+    <div id="flash"></div>
+
+    <!-- Tela de Resultado Final -->
+    <div id="result-modal">
+        <h2>✨ CABINE FUNTOY - Foto Pronta! ✨</h2>
+        <img id="final-image" alt="Foto Finalizada">
+        <div class="modal-actions">
+            <button id="btn-home">🏠 Voltar ao Início</button>
+            <button id="btn-retake-now">🔄 Tirar de Novo</button>
+            <button id="btn-print-selphy">🖨️ Imprimir SELPHY</button>
+            <a id="download-link" download="cabine-funtoy-selphy.jpg" style="text-decoration: none;">
+                <button class="btn-download">⬇️ Baixar Foto</button>
+            </a>
+        </div>
+    </div>
+
+    <img id="print-only-image" alt="Impressão SELPHY CP1500">
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <script>
+        const video = document.getElementById('video');
+        const camStandby = document.getElementById('cam-standby');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const countdownEl = document.getElementById('countdown');
+        const flashEl = document.getElementById('flash');
+        const btnOpenMenu = document.getElementById('btn-open-menu');
+        const btnCloseMenu = document.getElementById('btn-close-menu');
+        const menuDrawer = document.getElementById('menu-drawer');
+        const btnToggleCam = document.getElementById('btn-toggle-cam');
+        const btnQuickSwitchCam = document.getElementById('btn-quick-switch-cam');
+        const btnCapture = document.getElementById('btn-capture');
+        const btnFullscreen = document.getElementById('btn-fullscreen');
+        const cameraFacingSelect = document.getElementById('camera-facing-select');
+        const orientationSelect = document.getElementById('orientation-select');
+        const timerSelect = document.getElementById('timer-select');
+        const photoCountSelect = document.getElementById('photo-count');
+        const panelRatioSelect = document.getElementById('panel-ratio-select');
+        const themeSelect = document.getElementById('theme-select');
+        const logoSideSelect = document.getElementById('logo-side-select');
+        const logoBgInput = document.getElementById('logo-bg-input');
+        const logoBgPreviewImg = document.getElementById('logo-bg-preview-img');
+        const customBgInput = document.getElementById('custom-bg-input');
+        const stampToggle = document.getElementById('stamp-toggle');
+        const primaryColorPreset = document.getElementById('primary-color-preset');
+        const primaryColorPicker = document.getElementById('primary-color-picker');
+        const secondaryColorPreset = document.getElementById('secondary-color-preset');
+        const secondaryColorPicker = document.getElementById('secondary-color-picker');
+        const btnResetNamesPos = document.getElementById('btn-reset-names-pos');
+        const mainStage = document.getElementById('main-stage');
+        const splitPanel = document.getElementById('logo-bg-split-panel');
+        const resultModal = document.getElementById('result-modal');
+        const finalImage = document.getElementById('final-image');
+        const printOnlyImage = document.getElementById('print-only-image');
+        const downloadLink = document.getElementById('download-link');
+        const btnHome = document.getElementById('btn-home');
+        const btnRetakeNow = document.getElementById('btn-retake-now');
+        const btnPrintSelphy = document.getElementById('btn-print-selphy');
+
+        const name1Input = document.getElementById('name-1');
+        const name2Input = document.getElementById('name-2');
+        const previewName1 = document.getElementById('preview-name-1');
+        const previewName2 = document.getElementById('preview-name-2');
+
+        let currentStream = null;
+        let isCameraOn = false;
+        let facingMode = 'user';
+        let isCapturing = false;
+        let lastJpegDataUrl = '';
+        let logoBgImage = null;
+        let customBgImage = null;
+
+        let nameColors = {
+            primary: '#ffd200',
+            secondary: '#ff007f'
+        };
+
+        const namePositions = {
+            1: { rx: 0.5, ry: 0.80 },
+            2: { rx: 0.5, ry: 0.90 }
+        };
+
+        let activeDragSlot = null;
+
+        btnOpenMenu.addEventListener('click', () => {
+            menuDrawer.style.display = 'flex';
+        });
+
+        btnCloseMenu.addEventListener('click', () => {
+            menuDrawer.style.display = 'none';
+        });
+
+        menuDrawer.addEventListener('click', (e) => {
+            if (e.target === menuDrawer) {
+                menuDrawer.style.display = 'none';
+            }
+        });
+
+        cameraFacingSelect.addEventListener('change', () => {
+            facingMode = cameraFacingSelect.value;
+            if (isCameraOn) {
+                turnOnCamera();
+            }
+        });
+
+        btnQuickSwitchCam.addEventListener('click', () => {
+            if (isCapturing) return;
+            facingMode = facingMode === 'user' ? 'environment' : 'user';
+            cameraFacingSelect.value = facingMode;
+            turnOnCamera();
+        });
+
+        function updateOrientationClass() {
+            const isVertical = orientationSelect.value === 'vertical';
+            document.body.classList.toggle('photo-vertical', isVertical);
+            document.body.classList.toggle('photo-horizontal', !isVertical);
+        }
+
+        orientationSelect.addEventListener('change', updateOrientationClass);
+        updateOrientationClass();
+
+        function applyNameColors() {
+            document.documentElement.style.setProperty('--name-primary-color', nameColors.primary);
+            document.documentElement.style.setProperty('--name-secondary-color', nameColors.secondary);
+            primaryColorPicker.value = nameColors.primary;
+            secondaryColorPicker.value = nameColors.secondary;
+        }
+
+        primaryColorPreset.addEventListener('change', () => {
+            nameColors.primary = primaryColorPreset.value;
+            applyNameColors();
+        });
+
+        primaryColorPicker.addEventListener('input', () => {
+            nameColors.primary = primaryColorPicker.value;
+            const matchingOption = Array.from(primaryColorPreset.options).find(
+                opt => opt.value.toLowerCase() === nameColors.primary.toLowerCase()
+            );
+            if (matchingOption) primaryColorPreset.value = matchingOption.value;
+            applyNameColors();
+        });
+
+        secondaryColorPreset.addEventListener('change', () => {
+            nameColors.secondary = secondaryColorPreset.value;
+            applyNameColors();
+        });
+
+        secondaryColorPicker.addEventListener('input', () => {
+            nameColors.secondary = secondaryColorPicker.value;
+            const matchingOption = Array.from(secondaryColorPreset.options).find(
+                opt => opt.value.toLowerCase() === nameColors.secondary.toLowerCase()
+            );
+            if (matchingOption) secondaryColorPreset.value = matchingOption.value;
+            applyNameColors();
+        });
+
+        applyNameColors();
+
+        function getPanelRatioFraction() {
+            const pct = parseFloat(panelRatioSelect.value);
+            if (pct === 30) return 0.30;
+            if (pct === 20) return 0.20;
+            return 0.40;
+        }
+
+        function updatePanelRatioCss() {
+            const ratio = getPanelRatioFraction();
+            const panelPct = (ratio * 100).toFixed(0);
+            const photoPct = ((1 - ratio) * 100).toFixed(0);
+            document.documentElement.style.setProperty('--split-panel-pct', `${panelPct}%`);
+            document.documentElement.style.setProperty('--split-photo-pct', `${photoPct}%`);
+        }
+
+        panelRatioSelect.addEventListener('change', updatePanelRatioCss);
+        updatePanelRatioCss();
+
+        function applyNamePositionsToPreview() {
+            previewName1.style.left = `${(namePositions[1].rx * 100).toFixed(2)}%`;
+            previewName1.style.top = `${(namePositions[1].ry * 100).toFixed(2)}%`;
+
+            previewName2.style.left = `${(namePositions[2].rx * 100).toFixed(2)}%`;
+            previewName2.style.top = `${(namePositions[2].ry * 100).toFixed(2)}%`;
+        }
+
+        btnResetNamesPos.addEventListener('click', () => {
+            namePositions[1] = { rx: 0.5, ry: 0.80 };
+            namePositions[2] = { rx: 0.5, ry: 0.90 };
+            applyNamePositionsToPreview();
+        });
+
+        function getDragBoundsRect() {
+            if (isSplitActive()) {
+                return splitPanel.getBoundingClientRect();
+            }
+            return mainStage.getBoundingClientRect();
+        }
+
+        function startDraggingName(slot, e) {
+            e.preventDefault();
+            e.stopPropagation();
+            activeDragSlot = slot;
+        }
+
+        function moveDraggingName(clientX, clientY) {
+            if (!activeDragSlot) return;
+            const rect = getDragBoundsRect();
+            if (!rect.width || !rect.height) return;
+
+            const relX = (clientX - rect.left) / rect.width;
+            const relY = (clientY - rect.top) / rect.height;
+
+            namePositions[activeDragSlot].rx = Math.max(0.12, Math.min(0.88, relX));
+            namePositions[activeDragSlot].ry = Math.max(0.08, Math.min(0.94, relY));
+            applyNamePositionsToPreview();
+        }
+
+        function stopDraggingName() {
+            activeDragSlot = null;
+        }
+
+        previewName1.addEventListener('pointerdown', (e) => startDraggingName(1, e));
+        previewName2.addEventListener('pointerdown', (e) => startDraggingName(2, e));
+
+        window.addEventListener('pointermove', (e) => {
+            if (!activeDragSlot) return;
+            moveDraggingName(e.clientX, e.clientY);
+        }, { passive: false });
+
+        window.addEventListener('pointerup', stopDraggingName);
+        window.addEventListener('pointercancel', stopDraggingName);
+
+        function getSplitPanelImage() {
+            const mode = themeSelect.value;
+            if (mode === 'split-same-gallery') {
+                return customBgImage || logoBgImage || null;
+            }
+            if (mode === 'logo-bg') {
+                return logoBgImage || customBgImage || null;
+            }
+            return null;
+        }
+
+        function isSplitActive() {
+            const mode = themeSelect.value;
+            if (mode === 'split-same-gallery' || mode === 'logo-bg') {
+                return Boolean(getSplitPanelImage());
+            }
+            return false;
+        }
+
+        function updateSplitAndNamesLayout() {
+            const val1 = name1Input.value.trim();
+            const val2 = name2Input.value.trim();
+
+            previewName1.querySelector('span').textContent = val1;
+            previewName1.style.display = val1 ? 'block' : 'none';
+
+            previewName2.querySelector('span').textContent = val2;
+            previewName2.style.display = val2 ? 'block' : 'none';
+
+            applyNamePositionsToPreview();
+
+            const splitActive = isSplitActive();
+            const panelImg = getSplitPanelImage();
+
+            document.body.classList.toggle('split-active', splitActive);
+            document.body.classList.toggle('logo-left', splitActive && logoSideSelect.value === 'left');
+
+            if (panelImg) {
+                logoBgPreviewImg.src = panelImg.src;
+            }
+        }
+
+        logoSideSelect.addEventListener('change', updateSplitAndNamesLayout);
+        name1Input.addEventListener('input', updateSplitAndNamesLayout);
+        name2Input.addEventListener('input', updateSplitAndNamesLayout);
+
+        function drawCoverImage(targetCtx, img, w, h) {
+            targetCtx.fillStyle = '#14082b';
+            targetCtx.fillRect(0, 0, w, h);
+
+            const srcRatio = img.width / img.height;
+            const dstRatio = w / h;
+            let sx = 0, sy = 0, sw = img.width, sh = img.height;
+            if (srcRatio > dstRatio) {
+                sw = img.height * dstRatio;
+                sx = (img.width - sw) / 2;
+            } else {
+                sh = img.width / dstRatio;
+                sy = (img.height - sh) / 2;
+            }
+            targetCtx.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+        }
+
+        function renderThemeArtToContext(targetCtx, w, h, themeId) {
+            targetCtx.save();
+
+            if (themeId === 'split-same-gallery' && customBgImage) {
+                drawCoverImage(targetCtx, customBgImage, w, h);
+                targetCtx.restore();
+                return;
+            }
+
+            if (themeId === 'custom' && customBgImage) {
+                drawCoverImage(targetCtx, customBgImage, w, h);
+                targetCtx.restore();
+                return;
+            }
+
+            if (themeId === 'homem-aranha') {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#0b1d51');
+                g.addColorStop(0.5, '#b11226');
+                g.addColorStop(1, '#e11d48');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                const cx = w * 0.85, cy = h * 0.5;
+                const maxR = Math.hypot(w, h);
+                targetCtx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+                targetCtx.lineWidth = 4;
+                for (let i = 0; i < 18; i++) {
+                    const ang = (i * Math.PI * 2) / 18;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(cx, cy);
+                    targetCtx.lineTo(cx + Math.cos(ang) * maxR, cy + Math.sin(ang) * maxR);
+                    targetCtx.stroke();
+                }
+                for (let r = 90; r < maxR; r += 110) {
+                    targetCtx.beginPath();
+                    targetCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                    targetCtx.stroke();
+                }
+            } else if (themeId === 'naruto') {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#ff6b00');
+                g.addColorStop(0.55, '#ff9e00');
+                g.addColorStop(1, '#1f2421');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                targetCtx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+                targetCtx.lineWidth = 6;
+                for (let i = 0; i < 12; i++) {
+                    const sx = ((i * 310) % w) + 80;
+                    const sy = ((i * 230) % h) + 60;
+                    targetCtx.beginPath();
+                    for (let a = 0; a < Math.PI * 5; a += 0.2) {
+                        const rad = a * 5;
+                        const px = sx + Math.cos(a) * rad;
+                        const py = sy + Math.sin(a) * rad;
+                        if (a === 0) targetCtx.moveTo(px, py);
+                        else targetCtx.lineTo(px, py);
+                    }
+                    targetCtx.stroke();
+                }
+            } else if (themeId === 'pokemon') {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#ffcb05');
+                g.addColorStop(0.5, '#ff9f1c');
+                g.addColorStop(1, '#2a75bb');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                for (let i = 0; i < 10; i++) {
+                    const px = (i * 220 + 90) % w;
+                    const py = (i * 190 + 110) % h;
+                    const r = 68;
+                    targetCtx.save();
+                    targetCtx.translate(px, py);
+                    targetCtx.rotate((i * 25 * Math.PI) / 180);
+
+                    targetCtx.fillStyle = 'rgba(220, 38, 38, 0.45)';
+                    targetCtx.beginPath();
+                    targetCtx.arc(0, 0, r, Math.PI, 0);
+                    targetCtx.fill();
+
+                    targetCtx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+                    targetCtx.beginPath();
+                    targetCtx.arc(0, 0, r, 0, Math.PI);
+                    targetCtx.fill();
+
+                    targetCtx.strokeStyle = 'rgba(20, 20, 30, 0.5)';
+                    targetCtx.lineWidth = 8;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(-r, 0);
+                    targetCtx.lineTo(r, 0);
+                    targetCtx.stroke();
+
+                    targetCtx.beginPath();
+                    targetCtx.arc(0, 0, 18, 0, Math.PI * 2);
+                    targetCtx.fillStyle = '#ffffff';
+                    targetCtx.fill();
+                    targetCtx.stroke();
+                    targetCtx.restore();
+                }
+            } else if (themeId === 'kpop') {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#ff4ecd');
+                g.addColorStop(0.45, '#8338ec');
+                g.addColorStop(0.8, '#3a86ff');
+                g.addColorStop(1, '#ff007f');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                for (let i = 0; i < 6; i++) {
+                    const bx = (w / 5) * i;
+                    const beam = targetCtx.createLinearGradient(bx, 0, bx + 120, h);
+                    beam.addColorStop(0, 'rgba(255, 255, 255, 0.35)');
+                    beam.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    targetCtx.fillStyle = beam;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(bx - 30, 0);
+                    targetCtx.lineTo(bx + 30, 0);
+                    targetCtx.lineTo(bx + 260, h);
+                    targetCtx.lineTo(bx - 160, h);
+                    targetCtx.closePath();
+                    targetCtx.fill();
+                }
+            } else if (themeId === 'aniversario') {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#ff007f');
+                g.addColorStop(0.35, '#ffbe0b');
+                g.addColorStop(0.7, '#00bbf9');
+                g.addColorStop(1, '#8338ec');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                const balloonColors = ['#ff0055', '#ffd200', '#00f5d4', '#9b5de5', '#ff7b00'];
+                for (let b = 0; b < 14; b++) {
+                    const bx = (b * 155 + 70) % w;
+                    const by = (b * 140 + 80) % h;
+                    targetCtx.fillStyle = balloonColors[b % balloonColors.length];
+                    targetCtx.beginPath();
+                    targetCtx.ellipse(bx, by, 42, 54, 0, 0, Math.PI * 2);
+                    targetCtx.fill();
+                }
+            } else if (themeId === 'formatura') {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#091540');
+                g.addColorStop(0.5, '#1b2cc1');
+                g.addColorStop(1, '#0b132b');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                for (let c = 0; c < 10; c++) {
+                    const cx = (c * 210 + 100) % w;
+                    const cy = (c * 175 + 90) % h;
+                    targetCtx.save();
+                    targetCtx.translate(cx, cy);
+                    targetCtx.rotate(-0.25);
+                    targetCtx.fillStyle = 'rgba(250, 204, 21, 0.45)';
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(0, -28);
+                    targetCtx.lineTo(55, 0);
+                    targetCtx.lineTo(0, 28);
+                    targetCtx.lineTo(-55, 0);
+                    targetCtx.closePath();
+                    targetCtx.fill();
+                    targetCtx.restore();
+                }
+            } else if (themeId === 'dinossauros') {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#134e13');
+                g.addColorStop(0.5, '#2d6a4f');
+                g.addColorStop(1, '#52b788');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                targetCtx.fillStyle = 'rgba(13, 59, 30, 0.65)';
+                for (let f = 0; f < 22; f++) {
+                    const fx = (f * 110) % w;
+                    const fy = f % 2 === 0 ? 40 : h - 40;
+                    targetCtx.beginPath();
+                    targetCtx.ellipse(fx, fy, 95, 38, (f % 5) * 0.4, 0, Math.PI * 2);
+                    targetCtx.fill();
+                }
+            } else if (themeId === 'super-mario') {
+                const g = targetCtx.createLinearGradient(0, 0, 0, h);
+                g.addColorStop(0, '#1e90ff');
+                g.addColorStop(0.78, '#63b3ed');
+                g.addColorStop(0.79, '#2f855a');
+                g.addColorStop(1, '#c05621');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                for (let b = 0; b < 8; b++) {
+                    const bx = (b * 230 + 90) % (w - 90);
+                    const by = (b * 150 + 80) % (h * 0.68);
+                    targetCtx.fillStyle = '#f6ad55';
+                    targetCtx.fillRect(bx, by, 68, 68);
+                    targetCtx.strokeStyle = '#744210';
+                    targetCtx.lineWidth = 5;
+                    targetCtx.strokeRect(bx, by, 68, 68);
+                }
+            } else if (themeId === 'wolverine') {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#facc15');
+                g.addColorStop(0.55, '#eab308');
+                g.addColorStop(1, '#1d4ed8');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                targetCtx.strokeStyle = '#0f172a';
+                targetCtx.lineWidth = 22;
+                targetCtx.lineCap = 'round';
+                for (let c = 0; c < 3; c++) {
+                    const offset = c * 68;
+                    targetCtx.beginPath();
+                    targetCtx.moveTo(w * 0.62 + offset, h * 0.12);
+                    targetCtx.lineTo(w * 0.85 + offset, h * 0.88);
+                    targetCtx.stroke();
+                }
+            } else if (themeId === 'luffy') {
+                const g = targetCtx.createLinearGradient(0, 0, 0, h);
+                g.addColorStop(0, '#38bdf8');
+                g.addColorStop(0.62, '#bae6fd');
+                g.addColorStop(0.63, '#0284c7');
+                g.addColorStop(1, '#0369a1');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                for (let s = 0; s < 7; s++) {
+                    const sx = (s * 260 + 130) % w;
+                    const sy = (s * 170 + 120) % (h * 0.6);
+                    targetCtx.fillStyle = '#facc15';
+                    targetCtx.beginPath();
+                    targetCtx.ellipse(sx, sy + 14, 72, 20, 0, 0, Math.PI * 2);
+                    targetCtx.fill();
+                }
+            } else if (themeId === 'goku') {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#ff5400');
+                g.addColorStop(0.45, '#ff9e00');
+                g.addColorStop(0.85, '#ffd000');
+                g.addColorStop(1, '#1d4ed8');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+
+                for (let b = 0; b < 7; b++) {
+                    const bx = (b * 240 + 110) % w;
+                    const by = (b * 165 + 100) % h;
+                    targetCtx.fillStyle = 'rgba(255, 123, 0, 0.72)';
+                    targetCtx.beginPath();
+                    targetCtx.arc(bx, by, 46, 0, Math.PI * 2);
+                    targetCtx.fill();
+                }
+            } else {
+                const g = targetCtx.createLinearGradient(0, 0, w, h);
+                g.addColorStop(0, '#4a00e0');
+                g.addColorStop(0.5, '#ff007f');
+                g.addColorStop(1, '#ff7b00');
+                targetCtx.fillStyle = g;
+                targetCtx.fillRect(0, 0, w, h);
+            }
+
+            targetCtx.restore();
+        }
+
+        function generateThemeDataUrl(themeId) {
+            const bgCanvas = document.createElement('canvas');
+            bgCanvas.width = 1600;
+            bgCanvas.height = 1000;
+            const bgCtx = bgCanvas.getContext('2d');
+            renderThemeArtToContext(bgCtx, bgCanvas.width, bgCanvas.height, themeId);
+            return bgCanvas.toDataURL('image/jpeg', 0.9);
+        }
+
+        function applySelectedTheme() {
+            const themeId = themeSelect.value;
+            const url = generateThemeDataUrl(themeId);
+            document.body.style.backgroundImage = `url("${url}")`;
+            updateSplitAndNamesLayout();
+        }
+
+        themeSelect.addEventListener('change', applySelectedTheme);
+
+        logoBgInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    logoBgImage = img;
+                    if (!customBgImage) {
+                        themeSelect.value = 'logo-bg';
+                    }
+                    applySelectedTheme();
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        customBgInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    customBgImage = img;
+                    themeSelect.value = 'split-same-gallery';
+                    applySelectedTheme();
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        applySelectedTheme();
+
+        async function findDeviceIdByFacing(desiredFacing) {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) {
+                return null;
+            }
+            try {
+                const devices = await navigator.mediaDevices.enumerateDevices();
+                const videoInputs = devices.filter(d => d.kind === 'videoinput');
+                if (videoInputs.length === 0) return null;
+
+                const isBack = desiredFacing === 'environment';
+                const matched = videoInputs.find(d => {
+                    const label = (d.label || '').toLowerCase();
+                    if (isBack) {
+                        return label.includes('back') || label.includes('rear') || label.includes('traseira') || label.includes('environment') || label.includes('0');
+                    }
+                    return label.includes('front') || label.includes('user') || label.includes('dianteira') || label.includes('selfie') || label.includes('1');
+                });
+
+                if (matched && matched.deviceId) {
+                    return matched.deviceId;
+                }
+                if (videoInputs.length >= 2) {
+                    return isBack ? videoInputs[videoInputs.length - 1].deviceId : videoInputs[0].deviceId;
+                }
+                return null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        async function requestStreamCompatible(desiredFacing, isVertical) {
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                throw new Error('getUserMedia indisponível neste navegador.');
+            }
+
+            const idealRes = {
+                width: { ideal: isVertical ? 1080 : 1920 },
+                height: { ideal: isVertical ? 1920 : 1080 }
+            };
+
+            const attempts = [
+                { video: { facingMode: { ideal: desiredFacing }, ...idealRes }, audio: false },
+                { video: { facingMode: desiredFacing }, audio: false },
+                { video: { facingMode: { exact: desiredFacing } }, audio: false }
+            ];
+
+            for (const constraints of attempts) {
+                try {
+                    return await navigator.mediaDevices.getUserMedia(constraints);
+                } catch (err) {
+                    if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+                        throw err;
+                    }
+                }
+            }
+
+            const deviceId = await findDeviceIdByFacing(desiredFacing);
+            if (deviceId) {
+                try {
+                    return await navigator.mediaDevices.getUserMedia({
+                        video: { deviceId: { exact: deviceId } },
+                        audio: false
+                    });
+                } catch (err) {
+                    if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+                        throw err;
+                    }
+                }
+            }
+
+            return await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        }
+
+        async function turnOnCamera() {
+            try {
+                menuDrawer.style.display = 'none';
+                facingMode = cameraFacingSelect.value;
+
+                if (currentStream) {
+                    currentStream.getTracks().forEach(track => track.stop());
+                    currentStream = null;
+                }
+
+                const isVertical = orientationSelect.value === 'vertical';
+                currentStream = await requestStreamCompatible(facingMode, isVertical);
+
+                const activeTrack = currentStream.getVideoTracks()[0];
+                const settings = activeTrack && activeTrack.getSettings ? activeTrack.getSettings() : {};
+                const effectiveFacing = settings.facingMode || facingMode;
+
+                video.srcObject = currentStream;
+                video.style.transform = effectiveFacing === 'user' ? 'scaleX(-1)' : 'scaleX(1)';
+                video.style.display = 'block';
+                camStandby.style.display = 'none';
+
+                await video.play().catch(() => {});
+
+                isCameraOn = true;
+                document.body.classList.add('camera-active');
+                btnCapture.disabled = false;
+            } catch (err) {
+                if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+                    alert('Permissão da câmera negada. Permita o acesso à câmera nas configurações do navegador/tablet e toque em "Ligar Câmera" novamente.');
+                } else {
+                    alert('Não foi possível abrir a câmera selecionada no tablet. Verifique se a câmera não está em uso por outro app e tente novamente.');
+                }
+                console.error(err);
+            }
+        }
+
+        function turnOffCamera() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+            video.srcObject = null;
+            video.style.display = 'none';
+            camStandby.style.display = 'block';
+
+            isCameraOn = false;
+            document.body.classList.remove('camera-active');
+            btnCapture.disabled = true;
+        }
+
+        btnToggleCam.addEventListener('click', turnOnCamera);
+
+        btnFullscreen.addEventListener('click', () => {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(err => {
+                    alert(`Erro ao ativar tela cheia: ${err.message}`);
+                });
+                btnFullscreen.textContent = '↙️ Sair Tela Cheia';
+            } else {
+                document.exitFullscreen();
+                btnFullscreen.textContent = '⛶ Tela Cheia';
+            }
+        });
+
+        function runTimer(seconds) {
+            return new Promise((resolve) => {
+                let count = seconds;
+                countdownEl.textContent = count;
+                countdownEl.style.display = 'block';
+
+                const interval = setInterval(() => {
+                    count--;
+                    if (count > 0) {
+                        countdownEl.textContent = count;
+                    } else {
+                        clearInterval(interval);
+                        countdownEl.style.display = 'none';
+                        triggerFlash();
+                        resolve();
+                    }
+                }, 1000);
+            });
+        }
+
+        function triggerFlash() {
+            flashEl.classList.remove('flash-active');
+            void flashEl.offsetWidth;
+            flashEl.classList.add('flash-active');
+        }
+
+        function captureFrame() {
+            const tempCanvas = document.createElement('canvas');
+            tempCanvas.width = video.videoWidth || 1280;
+            tempCanvas.height = video.videoHeight || 720;
+            const tempCtx = tempCanvas.getContext('2d');
+
+            const activeTrack = currentStream && currentStream.getVideoTracks()[0];
+            const settings = activeTrack && activeTrack.getSettings ? activeTrack.getSettings() : {};
+            const isFront = (settings.facingMode || facingMode) === 'user';
+
+            if (isFront) {
+                tempCtx.translate(tempCanvas.width, 0);
+                tempCtx.scale(-1, 1);
+            }
+            tempCtx.drawImage(video, 0, 0, tempCanvas.width, tempCanvas.height);
+            return tempCanvas;
+        }
+
+        function roundRectPath(context, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            context.beginPath();
+            context.moveTo(x + radius, y);
+            context.arcTo(x + w, y, x + w, y + h, radius);
+            context.arcTo(x + w, y + h, x, y + h, radius);
+            context.arcTo(x, y + h, x, y, radius);
+            context.arcTo(x, y, x + w, y, radius);
+            context.closePath();
+        }
+
+        function drawNamePill(text, centerX, centerY, maxW) {
+            const cleanText = (text || '').trim();
+            if (!cleanText) return;
+
+            ctx.save();
+            let fontSize = 32;
+            ctx.font = `900 ${fontSize}px "Segoe UI", Roboto, Arial, sans-serif`;
+            while (ctx.measureText(cleanText).width > (maxW - 60) && fontSize > 18) {
+                fontSize -= 2;
+                ctx.font = `900 ${fontSize}px "Segoe UI", Roboto, Arial, sans-serif`;
+            }
+
+            const pillW = Math.min(maxW - 16, Math.max(200, ctx.measureText(cleanText).width + 54));
+            const pillH = fontSize + 26;
+            const clampedX = Math.max(16 + (pillW / 2), Math.min(canvas.width - 16 - (pillW / 2), centerX));
+            const clampedY = Math.max(24 + (pillH / 2), Math.min(canvas.height - 24 - (pillH / 2), centerY));
+
+            const x = clampedX - (pillW / 2);
+            const y = clampedY - (pillH / 2);
+
+            roundRectPath(ctx, x, y, pillW, pillH, pillH / 2);
+            ctx.fillStyle = 'rgba(16, 6, 38, 0.88)';
+            ctx.fill();
+
+            ctx.strokeStyle = nameColors.secondary;
+            ctx.lineWidth = 3.5;
+            ctx.stroke();
+
+            ctx.fillStyle = nameColors.primary;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(cleanText, clampedX, clampedY + 1);
+            ctx.restore();
+        }
+
+        function drawGlowingColorfulStamp(x, y, w, h) {
+            ctx.save();
+
+            roundRectPath(ctx, x, y, w, h, h / 2);
+            ctx.fillStyle = 'rgba(18, 6, 42, 0.88)';
+            ctx.fill();
+
+            const borderGrad = ctx.createLinearGradient(x, y, x + w, y + h);
+            borderGrad.addColorStop(0, '#ffd200');
+            borderGrad.addColorStop(0.35, '#ff007f');
+            borderGrad.addColorStop(0.7, '#00f2fe');
+            borderGrad.addColorStop(1, '#96c93d');
+            ctx.strokeStyle = borderGrad;
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            const textGrad = ctx.createLinearGradient(x + 16, y, x + w - 16, y);
+            textGrad.addColorStop(0, '#ffd200');
+            textGrad.addColorStop(0.25, '#ff2a85');
+            textGrad.addColorStop(0.55, '#00f5ff');
+            textGrad.addColorStop(0.8, '#a8ff78');
+            textGrad.addColorStop(1, '#ffd200');
+
+            ctx.font = '900 24px "Segoe UI", Roboto, Arial, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = '#ff007f';
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = textGrad;
+            ctx.fillText('CABINE FUNTOY', x + (w / 2), y + (h / 2) + 1);
+
+            ctx.restore();
+        }
+
+        function drawCoverPhotoFrame(frame, x, y, w, h) {
+            const srcRatio = frame.width / frame.height;
+            const dstRatio = w / h;
+            let sx = 0, sy = 0, sw = frame.width, sh = frame.height;
+            if (srcRatio > dstRatio) {
+                sw = frame.height * dstRatio;
+                sx = (frame.width - sw) / 2;
+            } else {
+                sh = frame.width / dstRatio;
+                sy = (frame.height - sh) / 2;
+            }
+
+            ctx.save();
+            roundRectPath(ctx, x, y, w, h, 28);
+            ctx.clip();
+            ctx.drawImage(frame, sx, sy, sw, sh, x, y, w, h);
+            ctx.restore();
+        }
+
+        function generateFinalLayout(frames) {
+            const padding = 28;
+            const gap = 24;
+            const val1 = name1Input.value.trim();
+            const val2 = name2Input.value.trim();
+            const showStamp = stampToggle.value === 'sim';
+            const themeId = themeSelect.value;
+            const splitActive = isSplitActive();
+            const panelImg = getSplitPanelImage();
+            const logoOnLeft = splitActive && logoSideSelect.value === 'left';
+            const panelRatio = getPanelRatioFraction();
+            const isVertical = orientationSelect.value === 'vertical';
+
+            const totalTargetW = isVertical ? 1200 : 1800;
+            const innerW = totalTargetW - (padding * 2);
+
+            const logoAreaW = splitActive ? Math.round((innerW - gap) * panelRatio) : 0;
+            const photoAreaW = splitActive ? (innerW - gap - logoAreaW) : innerW;
+
+            const photoH = isVertical
+                ? (frames.length === 1
+                    ? Math.round((photoAreaW * 4) / 3)
+                    : Math.round(((photoAreaW * 4) / 3) * 0.65))
+                : (frames.length === 1
+                    ? Math.round((photoAreaW * 9) / 16)
+                    : Math.round(((photoAreaW * 9) / 16) * 0.72));
+
+            canvas.width = totalTargetW;
+            canvas.height = frames.length === 1
+                ? photoH + (padding * 2)
+                : (photoH * 2) + (padding * 3);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            roundRectPath(ctx, 0, 0, canvas.width, canvas.height, 44);
+            ctx.clip();
+            renderThemeArtToContext(ctx, canvas.width, canvas.height, themeId);
+            ctx.restore();
+
+            roundRectPath(ctx, 12, 12, canvas.width - 24, canvas.height - 24, 36);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.lineWidth = 6;
+            ctx.stroke();
+
+            const photoX = logoOnLeft ? (padding + logoAreaW + gap) : padding;
+            const logoX = logoOnLeft ? padding : (padding + photoAreaW + gap);
+            const contentH = canvas.height - (padding * 2);
+
+            frames.forEach((frame, index) => {
+                const yPos = padding + (index * (photoH + padding));
+                drawCoverPhotoFrame(frame, photoX, yPos, photoAreaW, photoH);
+            });
+
+            if (splitActive && panelImg) {
+                ctx.save();
+                roundRectPath(ctx, logoX, padding, logoAreaW, contentH, 28);
+                ctx.clip();
+                ctx.translate(logoX, padding);
+                drawCoverImage(ctx, panelImg, logoAreaW, contentH);
+                ctx.restore();
+
+                if (val1) {
+                    const x1 = logoX + (namePositions[1].rx * logoAreaW);
+                    const y1 = padding + (namePositions[1].ry * contentH);
+                    drawNamePill(val1, x1, y1, logoAreaW);
+                }
+                if (val2) {
+                    const x2 = logoX + (namePositions[2].rx * logoAreaW);
+                    const y2 = padding + (namePositions[2].ry * contentH);
+                    drawNamePill(val2, x2, y2, logoAreaW);
+                }
+            } else {
+                if (val1) {
+                    const x1 = padding + (namePositions[1].rx * innerW);
+                    const y1 = padding + (namePositions[1].ry * contentH);
+                    drawNamePill(val1, x1, y1, innerW);
+                }
+                if (val2) {
+                    const x2 = padding + (namePositions[2].rx * innerW);
+                    const y2 = padding + (namePositions[2].ry * contentH);
+                    drawNamePill(val2, x2, y2, innerW);
+                }
+            }
+
+            if (showStamp) {
+                const stampW = 310;
+                const stampH = 56;
+                const stampX = canvas.width - stampW - padding - 10;
+                const stampY = canvas.height - stampH - padding - 10;
+                drawGlowingColorfulStamp(stampX, stampY, stampW, stampH);
+            }
+
+            lastJpegDataUrl = canvas.toDataURL('image/jpeg', 0.98);
+            finalImage.src = lastJpegDataUrl;
+            printOnlyImage.src = lastJpegDataUrl;
+            downloadLink.href = lastJpegDataUrl;
+            resultModal.style.display = 'flex';
+        }
+
+        async function printForSelphyCP1500() {
+            if (!lastJpegDataUrl) return;
+
+            try {
+                if (navigator.share && navigator.canShare) {
+                    const res = await fetch(lastJpegDataUrl);
+                    const blob = await res.blob();
+                    const file = new File([blob], 'cabine-funtoy-selphy.jpg', { type: 'image/jpeg' });
+                    if (navigator.canShare({ files: [file] })) {
+                        await navigator.share({
+                            files: [file],
+                            title: 'CABINE FUNTOY - SELPHY CP1500'
+                        });
+                        return;
+                    }
+                }
+            } catch (err) {
+                // Fallback para impressão padrão do navegador
+            }
+
+            window.print();
+        }
+
+        btnPrintSelphy.addEventListener('click', printForSelphyCP1500);
+
+        async function startPhotoSession() {
+            if (!isCameraOn || isCapturing) return;
+            isCapturing = true;
+            btnCapture.disabled = true;
+
+            const delay = parseInt(timerSelect.value);
+            const totalPhotos = parseInt(photoCountSelect.value);
+            const capturedFrames = [];
+
+            for (let i = 0; i < totalPhotos; i++) {
+                await runTimer(delay);
+                capturedFrames.push(captureFrame());
+                if (i < totalPhotos - 1) {
+                    await new Promise(r => setTimeout(r, 800));
+                }
+            }
+
+            generateFinalLayout(capturedFrames);
+            isCapturing = false;
+            btnCapture.disabled = false;
+        }
+
+        btnCapture.addEventListener('click', startPhotoSession);
+
+        btnHome.addEventListener('click', () => {
+            resultModal.style.display = 'none';
+            turnOffCamera();
+        });
+
+        btnRetakeNow.addEventListener('click', () => {
+            resultModal.style.display = 'none';
+            startPhotoSession();
+        });
+    </script>
+</body>
+</html>
